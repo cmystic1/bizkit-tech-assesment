@@ -42,7 +42,9 @@
 
     async function loadEquipment() {
       const res = await fetch("/api/equipment");
-      equipmentList = await res.json();
+      const allEquipment = await res.json();
+      // Added this filter to exclude equipment that is under maintenance - carl
+      equipmentList = allEquipment.filter(item => item.status !== "maintenance"); 
       const select = document.getElementById("equipment");
       select.innerHTML = "";
       equipmentList.forEach(item => {
@@ -114,6 +116,8 @@
     document.getElementById("equipment").addEventListener("change", updateTotal);
     document.getElementById("from").addEventListener("change", updateTotal);
     document.getElementById("book").addEventListener("click", createBooking);
+    document.getElementById("to").addEventListener("change", updateTotal);
+    // Added this to load equipment list on page load - carl
 
     loadEquipment();
   </script>

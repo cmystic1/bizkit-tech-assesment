@@ -62,12 +62,13 @@ def parse_date(value):
 
 def rental_days(from_date, to_date):
     """Number of days a rental covers."""
-    return (to_date - from_date).days
-
+    return (to_date - from_date).days + 1
+    # just added +1 to include both start and end date in the rental days calculation - carl
 
 def dates_overlap(start_a, end_a, start_b, end_b):
     """True if date range A overlaps date range B."""
-    return start_b <= start_a <= end_b
+    return start_a <= end_b and start_b <= end_a
+    # end_a is not wasn't compared on the old code - carl
 
 
 def find_conflicting_booking(equipment_id, from_date, to_date, bookings):
@@ -160,4 +161,4 @@ def create_booking():
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(debug=True, port=5001)
